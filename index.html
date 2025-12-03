@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naughty or Nice: Midnight Menu of Mischief Checklist</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: linear-gradient(to bottom, #1a1a2e, #16213e); color: #fff; padding: 20px; }
+        h1 { text-align: center; color: #ff69b4; text-shadow: 0 0 10px #ff1493; }
+        h2 { color: #ffd700; border-bottom: 2px solid #ff4500; padding-bottom: 10px; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 15px 0; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; }
+        input[type="checkbox"] { margin-right: 10px; transform: scale(1.5); accent-color: #ff1493; }
+        .counter { text-align: center; font-size: 1.2em; margin: 20px 0; color: #ffd700; }
+        .progress { background: #333; height: 20px; border-radius: 10px; overflow: hidden; margin-top: 5px; }
+        .progress-bar { height: 100%; background: linear-gradient(to right, #ff69b4, #ffd700); transition: width 0.3s; }
+    </style>
+</head>
+<body>
+    <h1>🎄 Naughty or Nice: Your Midnight Menu of Mischief 🎄</h1>
+    <div class="counter">
+        <span id="checkedCount">0</span> / <span id="totalCount">21</span> Conquests Claimed
+        <div class="progress"><div class="progress-bar" id="progressBar" style="width: 0%;"></div></div>
+    </div>
+
+    <h2>🔥 The Core Cravings: Indulge for That Body-Buzz Glow</h2>
+    <ul id="coreList">
+        <li><input type="checkbox" onchange="updateCounter()"> Mistletoe Melt: Steal or surrender a slow, spine-tingling kiss under the hanging haze—lips lingering like forbidden frost on fevered skin, turning strangers into sparks.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Bar-by-Bar Elixir Edge: Sip or slam a shot at every sultry stop, letting the liquid fire trace trails down your throat, warming whispers of what's next.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Sexy Santa Snapshot: Hunt down a crimson-clad hunk (or vixen) for a photo that frames you in his (or her) lap—thighs teasing, eyes promising presents unwrapped.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Pole-Pulse Tease (Bus Exclusive): Grip the bus pole for a solo sway or shared grind—hips hypnotic, shadows dancing like elves in ecstasy under the twinkling roof.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Reindeer Romp: Straddle a stag (stuffed or strutting) for a wild ride—bucking bucks and breathless bucks, hooves optional but heart-rates mandatory.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Grinch Grope Gamble: Give the green grouch a greedy graze—fingers fleeting over fur, turning his scowl into a shiver of surprised surrender.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Elf Eiffel Entwine: Tower over (or under) a pointy-eared pixie in a tangled triad of touches—bodies bridging like bridges to bliss, giggles gasping into groans.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Snow Storm Summon: Make it "snow" with a shake of salt or sparkle—white whispers cascading like climaxes, blanketing the bar in your winter wantonness.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Figurative Flame Forge: Ignite a fire with words or winks—stoking slow-burn stares that spread like wildfire, leaving trails of tingling temptation in their wake.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Dance-Off Desire Duel: Challenge a crush (or crew) to a floor-flaming face-off—bodies battling in a blur of sweat-slicked spins, every sway a silent seduction.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Christmas Ball Bliss: Crack open those round, rosy Buzz Balls for a shot that swells with sweet sin—liquid orbs bursting on your lips like a lover's loaded promise, rolling heat down your core in rhythmic release.</li>
+    </ul>
+
+    <h2>🕵️‍♀️ Scavenger Siren Song: Hunt These Holiday Hungers for Hidden Heat</h2>
+    <ul id="scavList">
+        <li><input type="checkbox" onchange="updateCounter()"> Christmas Stocking Stuffer: Pluck a plush pouch pulsing with promise—stuff it with secrets (or slips) for a thigh-high thrill.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Reindeer Ravage: Rope in a ruddy-nosed rover—antlers angling for an accidental (or intentional) nudge.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Christmas Tree Tempt: Twine through tinsel-tangled branches—needles nipping like naughty fingertips in the dark.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Elf Enticement: Entice an elf (real, faux, or fever-dreamed)—ears perked for your purr, mischief mirrored in mischievous eyes.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Glowing Ornament Orgasm: Capture a bauble beaming like afterglow—its shimmer syncing with your skin's secret shine.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Giant White Star Surrender: Scale or stare at a stellar sentinel—its gleam guiding gazes to places gravity can't touch.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Naughty or Nice Nudge: Nab a display that divides desires—pick your side, but let it pull you toward the pull of the other.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Snowflake Seduction: Snag a fragile flake frozen in flight—delicate as a first touch, melting under heated breath.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Snowman Squeeze: Embrace (or eye-fondle) a frosty figure—carrot close enough to crave, coal eyes coal-hot with curiosity.</li>
+        <li><input type="checkbox" onchange="updateCounter()"> Candy Cane Caress: Claim a striped stick for a slow, sticky swirl—twisting tongues and tipsy tingles that taste like trouble.</li>
+    </ul>
+
+    <script>
+        function updateCounter() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const total = document.querySelectorAll('input[type="checkbox"]').length;
+            document.getElementById('checkedCount').textContent = checkboxes.length;
+            document.getElementById('totalCount').textContent = total;
+            const percentage = (checkboxes.length / total) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+    </script>
+</body>
+</html>
